@@ -87,9 +87,79 @@ To turn a record in the form of OASIS Data Provenance Metadata Version 1.0, Comm
 
 It prints the partial declaration on standard output and, on standard error, one line for each field it converted, with that field's class in the crosswalk, carried or stricter, and a last line saying the result is partial and unsigned. The result is incomplete and unsigned, and it meets no tier of the standard until a named person at the vendor completes and signs it.
 
+## The binding profile
+
+`TDLS-AI-Binding-Profile-v1.0.md`, version 1.0, dated 2026-12-04, is a companion to the standard. It gives one form of words, the Specifications Pin, for referencing a vendor's signed declaration inside a license by hash, and it maps two published license forms to five clause roles. No publisher of a mapped form developed, reviewed, approved or endorsed it.
+
+| File | What it is |
+|---|---|
+| `TDLS-AI-Binding-Profile-v1.0.md` | The binding profile |
+| `TDLS-AI-Binding-Profile-v1.0.sha256` | The SHA-256 of the profile and of each `schema/` file named below |
+| `TDLS-AI-Binding-Profile-v1.0.sha256.tsr` | The RFC 3161 time-stamp token over the SHA-256 of that list |
+| `schema/validate.py` | The validator, version 0.3.1: the validation and conversion commands as published with v0.1, and two added commands, `bridge-croissant` and `read-license` |
+| `schema/crosswalk-0.3.1.json` | Crosswalk 0.3.0 with the license-form rows of the profile |
+| `schema/example-license-reading.json` | An example of the buyer's input file for `read-license`, for an invented license form |
+| `schema/example-croissant.json` | An example dataset description for `bridge-croissant` |
+| `schema/example-declaration-attested.json`, `schema/example-declaration-conflict.json`, `schema/example-declaration-fee.json`, `schema/example-declaration-gap.json` | Four example declarations for the cases the profile's section 6 describes |
+
+The declaration schema stays at version 0.3.0. The files listed under "The files" are unchanged, except `schema/validate.py`, whose v0.1 text remains in this repository's history at commit `de671fb`.
+
+### Verify the profile's seal
+
+Check the files against the list:
+
+```
+sha256sum -c TDLS-AI-Binding-Profile-v1.0.sha256
+```
+
+It prints one line ending in `OK` for each file.
+
+Verify the token against the list, with the root certificate named under "Verify the seal":
+
+```
+openssl ts -verify -data TDLS-AI-Binding-Profile-v1.0.sha256 -in TDLS-AI-Binding-Profile-v1.0.sha256.tsr -CAfile /etc/ssl/certs/DigiCert_Trusted_Root_G4.pem
+```
+
+It prints `Verification: OK`, after a line on standard error that names OpenSSL's configuration file.
+
+To read the token's time (the line `Time stamp:`):
+
+```
+openssl ts -reply -in TDLS-AI-Binding-Profile-v1.0.sha256.tsr -text
+```
+
+### Read a license against a declaration
+
+After the install commands under "Validate a declaration":
+
+```
+.venv/bin/python validate.py read-license example-license-reading.json --declaration example-declaration.json
+```
+
+It prints which blocks of the declaration are populated for each warranty in the buyer's file, each answer it marks with `[pin]`, and, where it marks none, the Specifications Pin with the declaration's SHA-256 filled in. Scoring is the buyer's. A buyer writes its own input file from the rows of `license_forms` in `schema/crosswalk-0.3.1.json`. The command exits 0 when every check it runs passes, 1 when any fails, and 2 when an input is of the wrong kind or the form check cannot run.
+
+To request an RFC 3161 time-stamp token over a declaration, put the address of a time-stamp authority in place of URL:
+
+```
+openssl ts -query -data declaration.json -sha256 -cert -out declaration.tsq
+curl -sS -H "Content-Type: application/timestamp-query" --data-binary @declaration.tsq URL -o declaration.tsr
+```
+
+Name the token file with `--tsr declaration.tsr`. The command then says whether the content type of a time-stamp token and the declaration's SHA-256 digest are present in the file; `openssl ts -verify` checks the token's structure and signature.
+
+To turn a dataset description in the form of the MLCommons Croissant Format Specification, Version 1.1, into a partial declaration:
+
+```
+.venv/bin/python validate.py bridge-croissant example-croissant.json
+```
+
+It prints the partial declaration on standard output and, on standard error, each unwritten Annex A block, marked missing or partial. The result is partial and unsigned.
+
 ## License
 
 Text under Creative Commons Attribution 4.0 International, excluding material quoted from the sources named in Annex B, wherever it appears, and the field names and section headings of the outside specifications in Annex A, in which this license grants nothing and any rights stay with their holders; the schema, example, validator and crosswalk file under the MIT License, which covers the author's own work in those files and no name, heading or text of an outside specification; the cover engraving, created by the author, of a carved neoclassical anthropomorphic mascaron sculpted in high relief, under the same CC BY 4.0 license as the text. A buyer may reproduce Parts 4 and 5 in its own procurement documents with attribution.
+
+The text of the binding profile is under the same Creative Commons Attribution 4.0 International license. Its Specifications Pin may be copied into any agreement without attribution. The files added under `schema/` with the profile are under the MIT License in `schema/LICENSE`, which covers the author's own work in those files and no name, heading or text of an outside specification or of a license form.
 
 ## Cite as
 
