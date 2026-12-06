@@ -1,0 +1,2 @@
+a1b2  file-0001.parquet
+c3d4  file-0002.parquet

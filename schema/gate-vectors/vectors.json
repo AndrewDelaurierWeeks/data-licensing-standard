@@ -1,0 +1,2465 @@
+{
+ "gate_version": "0.1.0",
+ "schema_version": "0.3.0",
+ "cases": [
+  {
+   "name": "curve constants",
+   "kind": "curves"
+  },
+  {
+   "name": "the venue's token over the PDF",
+   "kind": "token",
+   "token": "../../TDLS-AI-v0.1.tsr",
+   "data": "../../TDLS-AI-v0.1.pdf",
+   "root": "roots/digicert-trusted-root-g4.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "the venue's token over the source text",
+   "kind": "token",
+   "token": "../../TDLS-AI-v0.1.md.tsr",
+   "data": "../../TDLS-AI-v0.1.md",
+   "root": "roots/digicert-trusted-root-g4.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "the venue's token over the profile's list",
+   "kind": "token",
+   "token": "../../TDLS-AI-Binding-Profile-v1.0.sha256.tsr",
+   "data": "../../TDLS-AI-Binding-Profile-v1.0.sha256",
+   "root": "roots/digicert-trusted-root-g4.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "OpenSSL's responder, rsa",
+   "kind": "token",
+   "token": "tokens/responder-rsa.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "OpenSSL's responder, p256",
+   "kind": "token",
+   "token": "tokens/responder-p256.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "OpenSSL's responder, p384",
+   "kind": "token",
+   "token": "tokens/responder-p384.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p384-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control rsa",
+   "kind": "token",
+   "token": "tokens/control_rsa.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control p256",
+   "kind": "token",
+   "token": "tokens/control_p256.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ess v1 only",
+   "kind": "token",
+   "token": "tokens/control_ess_v1_only.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ess both with issuer serial",
+   "kind": "token",
+   "token": "tokens/control_ess_both_with_issuer_serial.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control tsa name is signer",
+   "kind": "token",
+   "token": "tokens/control_tsa_name_is_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control gen time fraction",
+   "kind": "token",
+   "token": "tokens/control_gen_time_fraction.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control accuracy ordering nonce",
+   "kind": "token",
+   "token": "tokens/control_accuracy_ordering_nonce.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control status granted with mods",
+   "kind": "token",
+   "token": "tokens/control_status_granted_with_mods.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signed data version 1",
+   "kind": "token",
+   "token": "tokens/control_signed_data_version_1.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control unsigned attribute",
+   "kind": "token",
+   "token": "tokens/control_unsigned_attribute.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control rsa encryption identifier",
+   "kind": "token",
+   "token": "tokens/control_rsa_encryption_identifier.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control digest sha512 on p256",
+   "kind": "token",
+   "token": "tokens/control_digest_sha512_on_p256.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ess v2 sha512",
+   "kind": "token",
+   "token": "tokens/control_ess_v2_sha512.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control imprint sha384",
+   "kind": "token",
+   "token": "tokens/control_imprint_sha384.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control imprint without null",
+   "kind": "token",
+   "token": "tokens/control_imprint_without_null.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer marked as an authority",
+   "kind": "token",
+   "token": "tokens/control_signer_marked_as_an_authority.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ecdsa high s",
+   "kind": "token",
+   "token": "tokens/control_ecdsa_high_s.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "wrong data",
+   "kind": "token",
+   "token": "tokens/wrong_data.tsr",
+   "data": "../example-declaration-gap.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "other authority",
+   "kind": "token",
+   "token": "tokens/other_authority.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "eku not critical",
+   "kind": "token",
+   "token": "tokens/eku_not_critical.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "eku two",
+   "kind": "token",
+   "token": "tokens/eku_two.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "no eku",
+   "kind": "token",
+   "token": "tokens/no_eku.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ku encipher",
+   "kind": "token",
+   "token": "tokens/ku_encipher.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "unknown critical",
+   "kind": "token",
+   "token": "tokens/unknown_critical.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "rsa exponent 3",
+   "kind": "token",
+   "token": "tokens/rsa_exponent_3.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "rsa 1024",
+   "kind": "token",
+   "token": "tokens/rsa_1024.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "issuer not ca",
+   "kind": "token",
+   "token": "tokens/issuer_not_ca.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "issuer without cert sign",
+   "kind": "token",
+   "token": "tokens/issuer_without_cert_sign.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "issuer name constraints",
+   "kind": "token",
+   "token": "tokens/issuer_name_constraints.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "path length exceeded",
+   "kind": "token",
+   "token": "tokens/path_length_exceeded.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "issuer with the right name and another key",
+   "kind": "token",
+   "token": "tokens/issuer_with_the_right_name_and_another_key.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "not yet valid at token time",
+   "kind": "token",
+   "token": "tokens/not_yet_valid_at_token_time.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "expired at token time",
+   "kind": "token",
+   "token": "tokens/expired_at_token_time.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess names another certificate",
+   "kind": "token",
+   "token": "tokens/ess_names_another_certificate.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess absent",
+   "kind": "token",
+   "token": "tokens/ess_absent.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess issuer serial wrong",
+   "kind": "token",
+   "token": "tokens/ess_issuer_serial_wrong.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess v1 wrong hash",
+   "kind": "token",
+   "token": "tokens/ess_v1_wrong_hash.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess empty list",
+   "kind": "token",
+   "token": "tokens/ess_empty_list.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signature by another key",
+   "kind": "token",
+   "token": "tokens/signature_by_another_key.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "message digest wrong",
+   "kind": "token",
+   "token": "tokens/message_digest_wrong.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "content type data",
+   "kind": "token",
+   "token": "tokens/content_type_data.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "accepts"
+  },
+  {
+   "name": "two signers",
+   "kind": "token",
+   "token": "tokens/two_signers.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer named by key identifier",
+   "kind": "token",
+   "token": "tokens/signer_named_by_key_identifier.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "status rejection",
+   "kind": "token",
+   "token": "tokens/status_rejection.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "tst version 2",
+   "kind": "token",
+   "token": "tokens/tst_version_2.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "tsa name of another",
+   "kind": "token",
+   "token": "tokens/tsa_name_of_another.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "tst extensions",
+   "kind": "token",
+   "token": "tokens/tst_extensions.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "signer certificate missing",
+   "kind": "token",
+   "token": "tokens/signer_certificate_missing.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signature algorithm hash differs",
+   "kind": "token",
+   "token": "tokens/signature_algorithm_hash_differs.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "ecdsa r zero",
+   "kind": "token",
+   "token": "tokens/ecdsa_r_zero.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ecdsa s equal to order",
+   "kind": "token",
+   "token": "tokens/ecdsa_s_equal_to_order.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ecdsa signature not der",
+   "kind": "token",
+   "token": "tokens/ecdsa_signature_not_der.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ecdsa signature r plus order",
+   "kind": "token",
+   "token": "tokens/ecdsa_signature_r_plus_order.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "key not on its curve",
+   "kind": "token",
+   "token": "tokens/key_not_on_its_curve.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/p256-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "certificate algorithm mismatch",
+   "kind": "token",
+   "token": "tokens/certificate_algorithm_mismatch.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "rsa digest info without null",
+   "kind": "token",
+   "token": "tokens/rsa_digest_info_without_null.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "rsa block type 2",
+   "kind": "token",
+   "token": "tokens/rsa_block_type_2.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "rsa padding with a zero",
+   "kind": "token",
+   "token": "tokens/rsa_padding_with_a_zero.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "rsa hash followed by garbage",
+   "kind": "token",
+   "token": "tokens/rsa_hash_followed_by_garbage.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "revocation list carried",
+   "kind": "token",
+   "token": "tokens/revocation_list_carried.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "attribute certificate in bag",
+   "kind": "token",
+   "token": "tokens/attribute_certificate_in_bag.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "bytes after the response",
+   "kind": "token",
+   "token": "tokens/bytes_after_the_response.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "signed attributes out of order",
+   "kind": "token",
+   "token": "tokens/signed_attributes_out_of_order.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "accuracy millis zero",
+   "kind": "token",
+   "token": "tokens/accuracy_millis_zero.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "ordering false written",
+   "kind": "token",
+   "token": "tokens/ordering_false_written.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed basic constraints in signer",
+   "kind": "token",
+   "token": "tokens/malformed_basic_constraints_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed basic constraints in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_basic_constraints_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed key usage in signer",
+   "kind": "token",
+   "token": "tokens/malformed_key_usage_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed key usage in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_key_usage_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed extended key usage in signer",
+   "kind": "token",
+   "token": "tokens/malformed_extended_key_usage_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed extended key usage in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_extended_key_usage_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed subject alt name in signer",
+   "kind": "token",
+   "token": "tokens/malformed_subject_alt_name_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed subject alt name in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_subject_alt_name_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control null in issuer alt name in signer",
+   "kind": "token",
+   "token": "tokens/control_null_in_issuer_alt_name_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control null in issuer alt name in issuer",
+   "kind": "token",
+   "token": "tokens/control_null_in_issuer_alt_name_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed name constraints in signer",
+   "kind": "token",
+   "token": "tokens/malformed_name_constraints_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed name constraints in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_name_constraints_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed crl distribution points in signer",
+   "kind": "token",
+   "token": "tokens/malformed_crl_distribution_points_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed crl distribution points in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_crl_distribution_points_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed certificate policies in signer",
+   "kind": "token",
+   "token": "tokens/malformed_certificate_policies_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed certificate policies in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_certificate_policies_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed policy mappings in signer",
+   "kind": "token",
+   "token": "tokens/malformed_policy_mappings_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed policy mappings in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_policy_mappings_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed policy constraints in signer",
+   "kind": "token",
+   "token": "tokens/malformed_policy_constraints_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed policy constraints in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_policy_constraints_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed inhibit any policy in signer",
+   "kind": "token",
+   "token": "tokens/malformed_inhibit_any_policy_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed inhibit any policy in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_inhibit_any_policy_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control null in freshest crl in signer",
+   "kind": "token",
+   "token": "tokens/control_null_in_freshest_crl_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control null in freshest crl in issuer",
+   "kind": "token",
+   "token": "tokens/control_null_in_freshest_crl_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed authority info access in signer",
+   "kind": "token",
+   "token": "tokens/malformed_authority_info_access_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed authority info access in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_authority_info_access_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "malformed ip address blocks in signer",
+   "kind": "token",
+   "token": "tokens/malformed_ip_address_blocks_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed ip address blocks in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_ip_address_blocks_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed as identifiers in signer",
+   "kind": "token",
+   "token": "tokens/malformed_as_identifiers_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed as identifiers in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_as_identifiers_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed proxy cert info in signer",
+   "kind": "token",
+   "token": "tokens/malformed_proxy_cert_info_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed proxy cert info in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_proxy_cert_info_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed certificate type extension in signer",
+   "kind": "token",
+   "token": "tokens/malformed_certificate_type_extension_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed certificate type extension in issuer",
+   "kind": "token",
+   "token": "tokens/malformed_certificate_type_extension_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed subject key id in signer",
+   "kind": "token",
+   "token": "tokens/malformed_subject_key_id_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "malformed authority key id in signer",
+   "kind": "token",
+   "token": "tokens/malformed_authority_key_id_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control null in an unknown extension in signer",
+   "kind": "token",
+   "token": "tokens/control_null_in_an_unknown_extension_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control null in an unknown extension in issuer",
+   "kind": "token",
+   "token": "tokens/control_null_in_an_unknown_extension_in_issuer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "ess v2 names the signer twice",
+   "kind": "token",
+   "token": "tokens/ess_v2_names_the_signer_twice.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess v1 names the signer twice",
+   "kind": "token",
+   "token": "tokens/ess_v1_names_the_signer_twice.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "digest set with an unknown algorithm",
+   "kind": "token",
+   "token": "tokens/digest_set_with_an_unknown_algorithm.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "digest set with sha1",
+   "kind": "token",
+   "token": "tokens/digest_set_with_sha1.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "rsa 4096 with a 65 bit exponent",
+   "kind": "token",
+   "token": "tokens/rsa_4096_with_a_65_bit_exponent.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "rsa exponent above modulus",
+   "kind": "token",
+   "token": "tokens/rsa_exponent_above_modulus.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "subject key id marked critical",
+   "kind": "token",
+   "token": "tokens/subject_key_id_marked_critical.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "authority key id marked critical",
+   "kind": "token",
+   "token": "tokens/authority_key_id_marked_critical.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "proxy cert info in signer",
+   "kind": "token",
+   "token": "tokens/proxy_cert_info_in_signer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "certificate type extension wrong type",
+   "kind": "token",
+   "token": "tokens/certificate_type_extension_wrong_type.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control self signed signer as root",
+   "kind": "token",
+   "token": "tokens/control_self_signed_signer_as_root.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/self-signed-tsa.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "self signed signer as root named twice",
+   "kind": "token",
+   "token": "tokens/self_signed_signer_as_root_named_twice.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/self-signed-tsa.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root self issued and not self signed",
+   "kind": "token",
+   "token": "tokens/root_self_issued_and_not_self_signed.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rollover-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "gen time equal to signer not after",
+   "kind": "token",
+   "token": "tokens/gen_time_equal_to_signer_not_after.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control gen time equal to signer not before",
+   "kind": "token",
+   "token": "tokens/control_gen_time_equal_to_signer_not_before.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "decoy mid root signed before real mid",
+   "kind": "token",
+   "token": "tokens/decoy_mid_root_signed_before_real_mid.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "decoy mid self made before real mid",
+   "kind": "token",
+   "token": "tokens/decoy_mid_self_made_before_real_mid.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "decoy mid printable string name before real mid",
+   "kind": "token",
+   "token": "tokens/decoy_mid_printable_string_name_before_real_mid.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "decoy mid name with trailing space before real mid",
+   "kind": "token",
+   "token": "tokens/decoy_mid_name_with_trailing_space_before_real_mid.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control decoy mid after real mid",
+   "kind": "token",
+   "token": "tokens/control_decoy_mid_after_real_mid.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "decoy signer same serial first",
+   "kind": "token",
+   "token": "tokens/decoy_signer_same_serial_first.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "decoy signer same serial last",
+   "kind": "token",
+   "token": "tokens/decoy_signer_same_serial_last.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "carried certificate bmp string with a surrogate",
+   "kind": "token",
+   "token": "tokens/carried_certificate_bmp_string_with_a_surrogate.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "carried certificate universal string over 10ffff",
+   "kind": "token",
+   "token": "tokens/carried_certificate_universal_string_over_10ffff.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control carried certificate bmp string",
+   "kind": "token",
+   "token": "tokens/control_carried_certificate_bmp_string.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "ess v2 policy cps qualifier integer",
+   "kind": "token",
+   "token": "tokens/ess_v2_policy_cps_qualifier_integer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess v2 policy qualifier identifier alone",
+   "kind": "token",
+   "token": "tokens/ess_v2_policy_qualifier_identifier_alone.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "ess v2 policy user notice integer",
+   "kind": "token",
+   "token": "tokens/ess_v2_policy_user_notice_integer.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control ess v2 policy cps qualifier",
+   "kind": "token",
+   "token": "tokens/control_ess_v2_policy_cps_qualifier.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ess v2 policy user notice",
+   "kind": "token",
+   "token": "tokens/control_ess_v2_policy_user_notice.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "signer rsa modulus even",
+   "kind": "token",
+   "token": "tokens/signer_rsa_modulus_even.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file in der",
+   "kind": "token",
+   "token": "tokens/root_file_in_der.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-in-der.der",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file then broken block",
+   "kind": "token",
+   "token": "tokens/root_file_then_broken_block.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-then-broken-block.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file trusted block rejecting time stamping then plain",
+   "kind": "token",
+   "token": "tokens/root_file_trusted_block_rejecting_time_stamping_then_plain.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-trusted-block-rejecting-time-stamping-then-plain.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer self signed with the roots name and key",
+   "kind": "token",
+   "token": "tokens/signer_self_signed_with_the_roots_name_and_key.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer self signed with the roots name and key no key ids",
+   "kind": "token",
+   "token": "tokens/signer_self_signed_with_the_roots_name_and_key_no_key_ids.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root copy with another key id reached through an intermediate",
+   "kind": "token",
+   "token": "tokens/root_copy_with_another_key_id_reached_through_an_intermediate.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer pinned as root beside a same name root without key ids first",
+   "kind": "token",
+   "token": "tokens/signer_pinned_as_root_beside_a_same_name_root_without_key_ids_first.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/roots-same-name-without-key-ids-then-signer.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer without key ids pinned as root beside a same name root with key ids first",
+   "kind": "token",
+   "token": "tokens/signer_without_key_ids_pinned_as_root_beside_a_same_name_root_with_key_ids_first.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/roots-same-name-with-key-ids-then-signer.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control signer without key ids pinned as root alone",
+   "kind": "token",
+   "token": "tokens/control_signer_without_key_ids_pinned_as_root_alone.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/self-signed-tsa-no-key-ids.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "carried certificate bmp string with a surrogate pair",
+   "kind": "token",
+   "token": "tokens/carried_certificate_bmp_string_with_a_surrogate_pair.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file empty line in the middle",
+   "kind": "token",
+   "token": "tokens/root_file_empty_line_in_the_middle.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-empty-line-in-the-middle.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file empty line before the end",
+   "kind": "token",
+   "token": "tokens/root_file_empty_line_before_the_end.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-empty-line-before-the-end.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file empty line first then lines of 76",
+   "kind": "token",
+   "token": "tokens/root_file_empty_line_first_then_lines_of_76.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-empty-line-first-then-lines-of-76.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file crlf empty line in the middle",
+   "kind": "token",
+   "token": "tokens/root_file_crlf_empty_line_in_the_middle.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-crlf-empty-line-in-the-middle.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control root lines of 76",
+   "kind": "token",
+   "token": "tokens/control_root_lines_of_76.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/control-root-lines-of-76.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "root signature algorithm rsa encryption",
+   "kind": "token",
+   "token": "tokens/root_signature_algorithm_rsa_encryption.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-algorithm-rsa-encryption.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer pinned as root signature algorithm rsa encryption",
+   "kind": "token",
+   "token": "tokens/signer_pinned_as_root_signature_algorithm_rsa_encryption.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/signer-root-algorithm-rsa-encryption.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root signature algorithm rsaes oaep",
+   "kind": "token",
+   "token": "tokens/root_signature_algorithm_rsaes_oaep.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-algorithm-rsaes-oaep.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer pinned as root signature algorithm rsaes oaep",
+   "kind": "token",
+   "token": "tokens/signer_pinned_as_root_signature_algorithm_rsaes_oaep.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/signer-root-algorithm-rsaes-oaep.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root signature algorithm mgf1",
+   "kind": "token",
+   "token": "tokens/root_signature_algorithm_mgf1.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-algorithm-mgf1.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer pinned as root signature algorithm mgf1",
+   "kind": "token",
+   "token": "tokens/signer_pinned_as_root_signature_algorithm_mgf1.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/signer-root-algorithm-mgf1.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root signature algorithm unassigned rsa arc",
+   "kind": "token",
+   "token": "tokens/root_signature_algorithm_unassigned_rsa_arc.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-algorithm-unassigned-rsa-arc.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer pinned as root signature algorithm unassigned rsa arc",
+   "kind": "token",
+   "token": "tokens/signer_pinned_as_root_signature_algorithm_unassigned_rsa_arc.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/signer-root-algorithm-unassigned-rsa-arc.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root signature algorithm unassigned ecdsa arc",
+   "kind": "token",
+   "token": "tokens/root_signature_algorithm_unassigned_ecdsa_arc.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-algorithm-unassigned-ecdsa-arc-p256.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "signer crl distribution point with reasons alone",
+   "kind": "token",
+   "token": "tokens/signer_crl_distribution_point_with_reasons_alone.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "intermediate crl distribution point with reasons alone",
+   "kind": "token",
+   "token": "tokens/intermediate_crl_distribution_point_with_reasons_alone.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root crl distribution point with reasons alone",
+   "kind": "token",
+   "token": "tokens/root_crl_distribution_point_with_reasons_alone.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-crldp-reasons-only.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control root base64 without padding",
+   "kind": "token",
+   "token": "tokens/control_root_base64_without_padding.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-base64-without-padding.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "root file base64 with an extra padding line",
+   "kind": "token",
+   "token": "tokens/root_file_base64_with_an_extra_padding_line.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-base64-extra-padding-line.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "root file base64 with padding appended",
+   "kind": "token",
+   "token": "tokens/root_file_base64_with_padding_appended.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-base64-padding-appended.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "gen time before 1970 with a fraction",
+   "kind": "token",
+   "token": "tokens/gen_time_before_1970_with_a_fraction.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-valid-from-1969.pem",
+   "expect": "cannot run",
+   "openssl": "refuses"
+  },
+  {
+   "name": "gen time before 1970",
+   "kind": "token",
+   "token": "tokens/gen_time_before_1970.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-valid-from-1969.pem",
+   "expect": "cannot run",
+   "openssl": "accepts"
+  },
+  {
+   "name": "gen time at 1970 equal to the signers not after",
+   "kind": "token",
+   "token": "tokens/gen_time_at_1970_equal_to_the_signers_not_after.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-valid-from-1969.pem",
+   "expect": "refuses",
+   "openssl": "refuses"
+  },
+  {
+   "name": "control gen time at 1970 signer valid one second more",
+   "kind": "token",
+   "token": "tokens/control_gen_time_at_1970_signer_valid_one_second_more.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/root-valid-from-1969.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer certificate policies empty",
+   "kind": "token",
+   "token": "tokens/control_signer_certificate_policies_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control issuer certificate policies empty",
+   "kind": "token",
+   "token": "tokens/control_issuer_certificate_policies_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer policy qualifiers empty",
+   "kind": "token",
+   "token": "tokens/control_signer_policy_qualifiers_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control issuer policy qualifiers empty",
+   "kind": "token",
+   "token": "tokens/control_issuer_policy_qualifiers_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer crl distribution points empty",
+   "kind": "token",
+   "token": "tokens/control_signer_crl_distribution_points_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control issuer crl distribution points empty",
+   "kind": "token",
+   "token": "tokens/control_issuer_crl_distribution_points_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer authority info access empty",
+   "kind": "token",
+   "token": "tokens/control_signer_authority_info_access_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control issuer authority info access empty",
+   "kind": "token",
+   "token": "tokens/control_issuer_authority_info_access_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ess v2 policies empty",
+   "kind": "token",
+   "token": "tokens/control_ess_v2_policies_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ess v2 policy qualifiers empty",
+   "kind": "token",
+   "token": "tokens/control_ess_v2_policy_qualifiers_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control imprint sha3 256",
+   "kind": "token",
+   "token": "tokens/control_imprint_sha3_256.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control ess v2 sha3 256",
+   "kind": "token",
+   "token": "tokens/control_ess_v2_sha3_256.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer subject empty no alt name",
+   "kind": "token",
+   "token": "tokens/control_signer_subject_empty_no_alt_name.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer subject empty alt name",
+   "kind": "token",
+   "token": "tokens/control_signer_subject_empty_alt_name.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control signer subject empty alt name critical",
+   "kind": "token",
+   "token": "tokens/control_signer_subject_empty_alt_name_critical.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "control issuer name empty",
+   "kind": "token",
+   "token": "tokens/control_issuer_name_empty.tsr",
+   "data": "../example-declaration.json",
+   "root": "roots/rsa-root.pem",
+   "expect": "accepts",
+   "openssl": "accepts"
+  },
+  {
+   "name": "example-declaration, form",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 2,
+    "failed": 0
+   },
+   "validate_0_3_1": "valid"
+  },
+  {
+   "name": "example-declaration, with the example reading file",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "reading": "../example-license-reading.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 16,
+    "failed": 0
+   }
+  },
+  {
+   "name": "example-declaration-attested, form",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-attested.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 2,
+    "failed": 0
+   },
+   "validate_0_3_1": "valid"
+  },
+  {
+   "name": "example-declaration-attested, with the example reading file",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-attested.json",
+    "reading": "../example-license-reading.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 20,
+    "failed": 0
+   }
+  },
+  {
+   "name": "example-declaration-conflict, form",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-conflict.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 2,
+    "failed": 0
+   },
+   "validate_0_3_1": "valid"
+  },
+  {
+   "name": "example-declaration-conflict, with the example reading file",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-conflict.json",
+    "reading": "../example-license-reading.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 20,
+    "failed": 1
+   }
+  },
+  {
+   "name": "example-declaration-fee, form",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-fee.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 2,
+    "failed": 0
+   },
+   "validate_0_3_1": "valid"
+  },
+  {
+   "name": "example-declaration-fee, with the example reading file",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-fee.json",
+    "reading": "../example-license-reading.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 20,
+    "failed": 1
+   }
+  },
+  {
+   "name": "example-declaration-gap, form",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-gap.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 2,
+    "failed": 0
+   },
+   "validate_0_3_1": "valid"
+  },
+  {
+   "name": "example-declaration-gap, with the example reading file",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration-gap.json",
+    "reading": "../example-license-reading.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 16,
+    "failed": 1
+   }
+  },
+  {
+   "name": "altered: schema version 0.2.0",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/schema-version-0.2.0.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: declared at february 30",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/declared-at-february-30.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: hash algorithm md5",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/hash-algorithm-md5.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: manifest hash 63 hex",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-hash-63-hex.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: signature left out",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/signature-left-out.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 2
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: a key the schema does not list",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/a-key-the-schema-does-not-list.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: tier attested",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/tier-attested.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: no components",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/no-components.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: attestation offered yes",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/attestation-offered-yes.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 2,
+    "failed": 1
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: expires 2026 12 01",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/expires-2026-12-01.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 2,
+    "failed": 0
+   },
+   "validate_0_3_1": "valid"
+  },
+  {
+   "name": "altered: a key twice",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/a-key-twice.json"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   },
+   "validate_0_3_1": "valid"
+  },
+  {
+   "name": "altered: not a number",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/not-a-number.json"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: nested 70 deep",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/nested-70-deep.json"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: a list",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/a-list.json"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   },
+   "validate_0_3_1": "invalid"
+  },
+  {
+   "name": "altered: not utf 8",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/not-utf-8.json"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   },
+   "validate_0_3_1": "cannot run"
+  },
+  {
+   "name": "expires_at passed as of 2027-01-01: a notice, no failed check",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/expires-2026-12-01.json",
+    "as_of": "2027-01-01"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 2,
+    "failed": 0
+   }
+  },
+  {
+   "name": "reading file: token hash recorded",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "reading": "readings/token-hash-recorded.json",
+    "declaration_tsr": "tokens/responder-rsa.tsr"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 20,
+    "failed": 0
+   }
+  },
+  {
+   "name": "reading file: token hash of another",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "reading": "readings/token-hash-of-another.json",
+    "declaration_tsr": "tokens/responder-rsa.tsr"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 19,
+    "failed": 1
+   }
+  },
+  {
+   "name": "reading file: declaration hash of another",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "reading": "readings/declaration-hash-of-another.json"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 17,
+    "failed": 1
+   }
+  },
+  {
+   "name": "reading file: a role outside the list",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "reading": "readings/a-role-outside-the-list.json"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "reading file: pair R4 with a tier",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "reading": "readings/pair-R4-with-a-tier.json"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "reading file: every requirement on the no gap list",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "reading": "readings/every-requirement-on-the-no-gap-list.json"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 16,
+    "failed": 0
+   }
+  },
+  {
+   "name": "declaration token with the rsa root",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "declaration_tsr": "tokens/responder-rsa.tsr",
+    "root": "roots/rsa-root.pem"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 13,
+    "failed": 0
+   }
+  },
+  {
+   "name": "declaration token with the wrong root",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "declaration_tsr": "tokens/responder-rsa.tsr",
+    "root": "roots/p256-root.pem"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 11,
+    "failed": 1
+   }
+  },
+  {
+   "name": "declaration token, imprint only",
+   "kind": "check",
+   "arguments": {
+    "declaration": "../example-declaration.json",
+    "declaration_tsr": "tokens/responder-p384.tsr"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 4,
+    "failed": 0
+   }
+  },
+  {
+   "name": "manifest: ok sha 256",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-ok-sha-256.json",
+    "manifest": "manifests/manifest.txt"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 3,
+    "failed": 0
+   }
+  },
+  {
+   "name": "manifest: ok sha 384",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-ok-sha-384.json",
+    "manifest": "manifests/manifest.txt"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 3,
+    "failed": 0
+   }
+  },
+  {
+   "name": "manifest: ok sha 512",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-ok-sha-512.json",
+    "manifest": "manifests/manifest.txt"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 3,
+    "failed": 0
+   }
+  },
+  {
+   "name": "manifest: ok sha3 256",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-ok-sha3-256.json",
+    "manifest": "manifests/manifest.txt"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 3,
+    "failed": 0
+   }
+  },
+  {
+   "name": "manifest: bad sha 256",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-bad-sha-256.json",
+    "manifest": "manifests/manifest.txt"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 3,
+    "failed": 1
+   }
+  },
+  {
+   "name": "manifest: blake3",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-blake3.json",
+    "manifest": "manifests/manifest.txt"
+   },
+   "expect": {
+    "exit_code": 2,
+    "checks_run": 0,
+    "failed": 0
+   }
+  },
+  {
+   "name": "manifest and its token with the rsa root",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-ok-sha-256.json",
+    "manifest": "manifests/manifest.txt",
+    "manifest_tsr": "tokens/manifest-rsa.tsr",
+    "root": "roots/rsa-root.pem"
+   },
+   "expect": {
+    "exit_code": 0,
+    "checks_run": 16,
+    "failed": 0
+   }
+  },
+  {
+   "name": "manifest token labeled sha-384 against a declaration naming sha-256",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-ok-sha-256.json",
+    "manifest_tsr": "tokens/manifest-rsa-sha384.tsr",
+    "root": "roots/rsa-root.pem"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 15,
+    "failed": 3
+   }
+  },
+  {
+   "name": "manifest token labeled sha-256 over the sha3-256 bytes the declaration names",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-sha3-declared.json",
+    "manifest": "manifests/manifest.txt",
+    "manifest_tsr": "tokens/manifest-labeled-sha-256-over-sha3-bytes.tsr",
+    "root": "roots/rsa-root.pem"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 16,
+    "failed": 1
+   }
+  },
+  {
+   "name": "manifest token, no token hash in the declaration",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-notoken.json",
+    "manifest_tsr": "tokens/manifest-rsa.tsr"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 5,
+    "failed": 1
+   }
+  },
+  {
+   "name": "manifest token, another token hash in the declaration",
+   "kind": "check",
+   "arguments": {
+    "declaration": "declarations/manifest-wrongtoken.json",
+    "manifest_tsr": "tokens/manifest-rsa.tsr"
+   },
+   "expect": {
+    "exit_code": 1,
+    "checks_run": 6,
+    "failed": 1
+   }
+  },
+  {
+   "name": "agent server: discover, list, a call, unsupported versions, a path out of the folder, no ping under 2026-07-28",
+   "kind": "serve",
+   "messages": [
+    {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "method": "server/discover",
+     "params": {
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 2,
+     "method": "tools/list",
+     "params": {
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 3,
+     "method": "tools/call",
+     "params": {
+      "name": "check_declaration",
+      "arguments": {
+       "declaration": "declarations/inside.json"
+      },
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 4,
+     "method": "tools/list",
+     "params": {
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "1900-01-01",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 5,
+     "method": "tools/call",
+     "params": {
+      "name": "check_declaration",
+      "arguments": {
+       "declaration": "../example-declaration.json"
+      },
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 6,
+     "method": "initialize",
+     "params": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": {},
+      "clientInfo": {
+       "name": "selftest",
+       "version": "1"
+      }
+     }
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 7,
+     "method": "ping",
+     "params": {
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    },
+    {
+     "jsonrpc": "2.0",
+     "id": 8,
+     "method": "tools/list",
+     "params": {
+      "_meta": {
+       "io.modelcontextprotocol/protocolVersion": "draft",
+       "io.modelcontextprotocol/clientCapabilities": {}
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "id": 1,
+     "result": true
+    },
+    {
+     "id": 2,
+     "result": true
+    },
+    {
+     "id": 3,
+     "exit_code": 0
+    },
+    {
+     "id": 4,
+     "error": -32022
+    },
+    {
+     "id": 5,
+     "exit_code": 2
+    },
+    {
+     "id": 6,
+     "result": true
+    },
+    {
+     "id": 7,
+     "error": -32601
+    },
+    {
+     "id": 8,
+     "error": -32022
+    }
+   ]
+  }
+ ]
+}

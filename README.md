@@ -155,11 +155,115 @@ To turn a dataset description in the form of the MLCommons Croissant Format Spec
 
 It prints the partial declaration on standard output and, on standard error, each unwritten Annex A block, marked missing or partial. The result is partial and unsigned.
 
+## The buyer gate
+
+`schema/tdls-gate.py`, version 0.1.0, is a program a buyer runs before buying or ingesting data. It checks a vendor's declaration against the buyer's own files: the declaration's form under schema 0.3.0, the buyer's rules from a license reading file, the delivery's hash manifest, and the RFC 3161 time-stamp tokens over the declaration and over the manifest. It runs on the Python standard library, with nothing to install. It opens no network connection and starts no other program. It needs Python 3.11 or later, and was tested with Python 3.11, 3.12 and 3.13.
+
+| File | What it is |
+|---|---|
+| `TDLS-AI-Gate-0.1.0.sha256` | The SHA-256 of `schema/tdls-gate.py` and of each file in `schema/gate-vectors/` |
+| `TDLS-AI-Gate-0.1.0.sha256.tsr` | The RFC 3161 time-stamp token over the SHA-256 of that list |
+| `schema/tdls-gate.py` | The buyer gate, version 0.1.0 |
+| `schema/gate-vectors/` | The test cases: tokens, root certificates, declarations, license reading files and a hash manifest, with `vectors.json`, which lists each case and the answer expected |
+
+### Verify the gate's seal
+
+Check the files against the list:
+
+```
+sha256sum -c TDLS-AI-Gate-0.1.0.sha256
+```
+
+It prints one line ending in `OK` for each file.
+
+Verify the token against the list, with the root certificate named under "Verify the seal":
+
+```
+openssl ts -verify -data TDLS-AI-Gate-0.1.0.sha256 -in TDLS-AI-Gate-0.1.0.sha256.tsr -CAfile /etc/ssl/certs/DigiCert_Trusted_Root_G4.pem
+```
+
+It prints `Verification: OK`, after a line on standard error that names OpenSSL's configuration file.
+
+To read the token's time (the line `Time stamp:`):
+
+```
+openssl ts -reply -in TDLS-AI-Gate-0.1.0.sha256.tsr -text
+```
+
+### Check a declaration
+
+In `schema/`:
+
+```
+python3 tdls-gate.py check --declaration example-declaration.json --reading example-license-reading.json
+```
+
+It prints a line with its version and the schema's, then one line for each check it runs, beginning `passes` or `fails`, with the places where the declaration does not meet the schema listed under that check. Then it prints any notices, the count of checks run and failed, and the SHA-256 of the license reading file and of the declaration. The command exits 0 when every check it runs passes, 1 when any fails, and 2 when an input is of the wrong kind or a check cannot run.
+
+The flags:
+
+- `--declaration FILE`, the vendor's declaration. Required.
+- `--reading FILE`, the buyer's license reading file, in the form `read-license` reads. Its `pin` object may also carry `declaration_tsr_sha256`, the SHA-256 of the token over the declaration; `read-license` 0.3.1 reads the same file and passes over that key.
+- `--declaration-tsr FILE`, the RFC 3161 time-stamp token over the declaration.
+- `--manifest FILE`, the delivery's hash manifest, hashed with the algorithm the declaration names in `delivery.hash_algorithm`.
+- `--manifest-tsr FILE`, the RFC 3161 time-stamp token over the manifest hash (R1).
+- `--root FILE`, up to 16 root certificates in PEM, the form `openssl ts -verify -CAfile` reads. With it, the gate also checks each token's signature, its signing-certificate attribute, and a path of certificates from the token's signer to a root in this file. Without it, the gate checks that a token is granted and compares its imprint, and it checks nothing about who issued the token; those checks are left for `openssl ts -verify`.
+- `--as-of DATE`, a date such as 2026-12-08. Where the declaration's `expires_at` has passed by that date, the gate prints a notice. The schema says of that date that it "sets no end to the vendor's statement about the delivery this declaration accompanies", so the notice changes no count and no exit code. The gate reads no clock.
+- `--schema FILE`, the schema file. The gate runs only when the file's SHA-256 is that of schema 0.3.0 as published here.
+
+The gate prints no mark on a vendor or a dataset.
+
+With `--root`, these are the checks of a token and the clauses they rest on:
+
+- The response and the token, read by their templates: RFC 3161, section 2.4.2; RFC 5652, sections 5.1 to 5.3.
+- The content-type and message-digest attributes and the signature: RFC 5652, sections 5.4, 5.6, 11.1 and 11.2; RFC 8017, section 8.2.2; RFC 6090, sections 5.4.3 and 7.2.
+- The signing-certificate attribute, which names the signer's certificate first: RFC 2634 and RFC 5035, section 5.4; RFC 5816.
+- The path to a root, each certificate valid at the token's time, each issuer allowed to sign certificates within its path length: RFC 5280, sections 4.2.1.3, 4.2.1.9 and 6.1.
+- The signer's certificate names time-stamping as its one purpose, in an extension marked critical: RFC 3161, section 2.3.
+
+### Serve the gate to an agent
+
+```
+python3 tdls-gate.py serve --dir FOLDER
+```
+
+It runs a Model Context Protocol server over stdio, for protocol versions 2026-07-28 and 2025-11-25. The server offers one tool, `check_declaration`, which runs the checks of `check` on files inside FOLDER, named by paths relative to it. It opens each folder on the way to a file without following a link. On a system whose `os.open` takes no folder handle, it compares each file's real path with the folder's before it opens the file, and a link changed between the two is not caught. It reads only regular files of a fixed size or less, and no file with more than one hard link. Its answers hold no free text from a vendor's file: a value from that file appears in an answer only where the schema lists the values it may take, such as a tier or a hash algorithm.
+
+### Run the test cases
+
+In `schema/`:
+
+```
+python3 tdls-gate.py selftest
+```
+
+It prints `selftest: 238 cases run; failed: 0` and exits 0. For each token case, `vectors.json` also records the answer of `openssl ts -verify` (OpenSSL 3.0.13), run at the token's own time when the cases were made. No token case is accepted by the gate and refused by OpenSSL.
+
+### Limits
+
+- The gate checks no certificate for revocation.
+- It reads signatures in RSASSA-PKCS1-v1_5 (RFC 8017) and in ECDSA on the curves P-256 and P-384, each with SHA-256, SHA-384 or SHA-512. Each of these gives exit 2:
+  - another algorithm, or a signature algorithm whose hash differs from the signer's digest;
+  - an RSA key with a modulus that is even, under 2048 or over 16384 bits, a public exponent that is even, under 65537 or over 64 bits, or an exponent not under the modulus;
+  - a critical extension it does not read, or a key identifier marked critical;
+  - name constraints, policy constraints, policy mappings, an inhibit any policy extension, IP address or autonomous system extensions, a proxy certificate extension or a certificate type extension (2.16.840.1.113730.1.1);
+  - a token dated before 1970, extensions in a token, a revocation list carried in a token, more than 32 certificates in a token, two certificates in a token with the signer's serial number, a signer named by its key identifier, or a millisecond or microsecond count outside 1 to 999;
+  - a policy qualifier other than a CPS pointer or a user notice, or one that does not fit its template in RFC 5280, section 4.2.1.4;
+  - a certificate on the path, or a root, whose name differs only in case, spaces or string type from the name it must match;
+  - two roots in the root file that fit one certificate;
+  - a root file with any PEM block other than a certificate, or with an empty line inside a block, or a root that is not self-signed or whose own signature algorithm is not one the gate reads.
+- It reads each token, and each certificate the token carries, in DER, and it compares names byte for byte, so a name in the TSA field, the signer's identifier or the signing-certificate attribute that differs only in case, spaces or string type fails its check. It requires the content-type attribute of RFC 5652, section 11.1, to name the content of a time-stamp token. It builds one path as `openssl ts -verify` in OpenSSL 3.0.13 does when run at the token's time: at each step a root that fits, or else, of the certificates the token carries whose name and key identifiers fit, the first valid at the token's time or else the one valid longest, and it refuses the token when that certificate's key does not verify. A self-signed certificate ends the path only where it is itself in the root file. It counts a certificate valid at the token's time when that time is at or after its notBefore and before its notAfter, as OpenSSL 3.0.13 counts it. It refuses or cannot check some tokens that `openssl ts -verify` accepts.
+- A manifest hashed with blake3 gives exit 2, because the Python standard library does not compute that hash.
+- Where the buyer's file lists no-gap requirements, a gap answer under a path longer than 1,024 characters gives exit 2.
+- A declaration near the 8 MiB limit can take about 30 seconds to check, and the output lists every check, so a declaration holding very many gap answers gives a long output.
+
 ## License
 
 Text under Creative Commons Attribution 4.0 International, excluding material quoted from the sources named in Annex B, wherever it appears, and the field names and section headings of the outside specifications in Annex A, in which this license grants nothing and any rights stay with their holders; the schema, example, validator and crosswalk file under the MIT License, which covers the author's own work in those files and no name, heading or text of an outside specification; the cover engraving, created by the author, of a carved neoclassical anthropomorphic mascaron sculpted in high relief, under the same CC BY 4.0 license as the text. A buyer may reproduce Parts 4 and 5 in its own procurement documents with attribution.
 
 The text of the binding profile is under the same Creative Commons Attribution 4.0 International license. Its Specifications Pin may be copied into any agreement without attribution. The files added under `schema/` with the profile are under the MIT License in `schema/LICENSE`, which covers the author's own work in those files and no name, heading or text of an outside specification or of a license form.
+
+The buyer gate's files under `schema/` are under the same MIT License, which covers the author's own work in them. No license here grants anything in DigiCert's certificates: `schema/gate-vectors/roots/digicert-trusted-root-g4.pem` and those inside each `.tsr` file at the top of this repository.
 
 ## Cite as
 
