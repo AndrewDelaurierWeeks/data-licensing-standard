@@ -257,6 +257,56 @@ It prints `selftest: 238 cases run; failed: 0` and exits 0. For each token case,
 - Where the buyer's file lists no-gap requirements, a gap answer under a path longer than 1,024 characters gives exit 2.
 - A declaration near the 8 MiB limit can take about 30 seconds to check, and the output lists every check, so a declaration holding very many gap answers gives a long output.
 
+## The validator, version 0.3.2
+
+With jsonschema 4.26.0 on Python 3.13, `schema/validate-0.3.2.py`, version 0.3.2, prints what `schema/validate.py`, version 0.3.1, prints and exits with the same code, apart from the text of a Python traceback, with three exceptions:
+
+- its usage text names `validate-0.3.2.py`;
+- where the buyer's file lists no-gap requirements, `read-license` stops with exit 2 at a gap answer under a path longer than 1,024 characters;
+- where an input is nested so deeply that version 0.3.1 runs out of Python's recursion depth, version 0.3.2 runs out at the same or a greater depth, or gives the answer; where Python cannot read a file for its depth, version 0.3.2 stops with exit 2 and the line `FILE is nested too deeply to read`.
+
+Against the declaration schema in `schema/`, version 0.3.1 takes time that grows with the square of the input on three kinds of declaration: a long run of spaces after `none` in an answer that does not match the pattern the schema checks it against, a long run of full stops followed by other text in a text entry where `read-license` looks for gap answers, and a list of values of mixed kinds where the schema asks for distinct values. Version 0.3.2 checks these in time that grows in step with their size. Where the buyer's file lists no-gap requirements and a gap answer sits under a long path, the time of `read-license` 0.3.1 also grows with the square of the path's length; version 0.3.2 stops there under the second exception. Measured with Python 3.13 and jsonschema 4.26.0 on one machine:
+
+| Declaration | Command | Version 0.3.1 | Version 0.3.2 |
+|---|---|---|---|
+| 64,000 spaces between `none` and `x` in `de_identification.residual` | `read-license` | 30.3 s | 0.14 s |
+| 1,000,000 spaces, the same | `read-license` | not finished after 300 s | 0.13 s |
+| 40,000 full stops between `unknown` and `x` in `de_identification.method` | `read-license` | 5.0 s | 0.12 s |
+| 1,000,000 full stops, the same | `read-license` | not finished after 300 s | 0.13 s |
+| 8,000 distinct values of mixed kinds in `financial_data.classes` | form check | 17.4 s | 0.55 s |
+| 200,000 values, the same | form check | not finished after 300 s | 7.7 s |
+
+This release leaves `schema/validate.py` as sealed with the binding profile.
+
+| File | What it is |
+|---|---|
+| `TDLS-AI-Validator-0.3.2.sha256` | The SHA-256 of `schema/validate-0.3.2.py` |
+| `TDLS-AI-Validator-0.3.2.sha256.tsr` | The RFC 3161 time-stamp token over the SHA-256 of that list |
+| `schema/validate-0.3.2.py` | The validator, version 0.3.2 |
+
+### Verify the validator's seal
+
+```
+sha256sum -c TDLS-AI-Validator-0.3.2.sha256
+```
+
+It prints one line ending in `OK`.
+
+```
+openssl ts -verify -data TDLS-AI-Validator-0.3.2.sha256 -in TDLS-AI-Validator-0.3.2.sha256.tsr -CAfile /etc/ssl/certs/DigiCert_Trusted_Root_G4.pem
+```
+
+It prints `Verification: OK`, after a line on standard error that names OpenSSL's configuration file.
+
+### Run it
+
+After the install commands under "Validate a declaration", every command of version 0.3.1 runs with the new file name in place of `validate.py`:
+
+```
+.venv/bin/python validate-0.3.2.py tdls-ai-vendor-declaration.schema.json example-declaration.json
+.venv/bin/python validate-0.3.2.py read-license example-license-reading.json --declaration example-declaration.json
+```
+
 ## License
 
 Text under Creative Commons Attribution 4.0 International, excluding material quoted from the sources named in Annex B, wherever it appears, and the field names and section headings of the outside specifications in Annex A, in which this license grants nothing and any rights stay with their holders; the schema, example, validator and crosswalk file under the MIT License, which covers the author's own work in those files and no name, heading or text of an outside specification; the cover engraving, created by the author, of a carved neoclassical anthropomorphic mascaron sculpted in high relief, under the same CC BY 4.0 license as the text. A buyer may reproduce Parts 4 and 5 in its own procurement documents with attribution.
@@ -264,6 +314,8 @@ Text under Creative Commons Attribution 4.0 International, excluding material qu
 The text of the binding profile is under the same Creative Commons Attribution 4.0 International license. Its Specifications Pin may be copied into any agreement without attribution. The files added under `schema/` with the profile are under the MIT License in `schema/LICENSE`, which covers the author's own work in those files and no name, heading or text of an outside specification or of a license form.
 
 The buyer gate's files under `schema/` are under the same MIT License, which covers the author's own work in them. No license here grants anything in DigiCert's certificates: `schema/gate-vectors/roots/digicert-trusted-root-g4.pem` and those inside each `.tsr` file at the top of this repository.
+
+`schema/validate-0.3.2.py` is under the same MIT License, which covers the author's own work in it.
 
 ## Cite as
 
